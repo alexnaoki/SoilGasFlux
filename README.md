@@ -2,16 +2,32 @@
 Hub regarding all content (design, FCS, microcontroller codes, etc)
 [![DOI](https://zenodo.org/badge/904940201.svg)](https://doi.org/10.5281/zenodo.14748701)
 
-## Table of contents
+<!-- ## Table of contents
 - [Raspberry Pi Pico W code](https://github.com/alexnaoki/SoilGasFlux-RaspberryPi)
-- [Chamber parametric design](https://cad.onshape.com/documents?nodeId=4b53f2352ecc925dbfa1de6a&resourceType=folder)
-- [Flux calculation schema](https://github.com/alexnaoki/soilgasflux_RPiPico)
+- [Chamber parametric design](https://cad.onshape.com/documents/81d348b54346ea1719aa28fc/w/b6c933126d12ebbc0499649b/e/b6b78fd96ae35c486c05966b?renderMode=0&uiState=68cd3d69b71714451e669da5)
+- [Flux calculation schema](https://github.com/alexnaoki/soilgasflux_RPiPico) -->
 
 
 ## Parametric chamber design
-You can find the Open parametric chamber deisng in the following [Onshape](https://cad.onshape.com/documents?nodeId=4b53f2352ecc925dbfa1de6a&resourceType=folder) file
+You can find the Open parametric chamber deisng in the following [Onshape](https://cad.onshape.com/documents/81d348b54346ea1719aa28fc/w/b6c933126d12ebbc0499649b/e/b6b78fd96ae35c486c05966b?renderMode=0&uiState=68cd3d69b71714451e669da5) file
 <img src="https://github.com/alexnaoki/SoilGasFlux/blob/main/media/chamber_open.png" width=50% height=50%>
 
+## Electronics Components
+
+The following table lists the electronic components used in the soil gas flux measurement system:
+
+| Component | Manufacturer | Description | Estimated Price (CHF) | References |
+|-----------|--------------|-------------|----------------------|------------|
+| K30 FR | Senseair | CO₂ concentration sensor | 40 - 60 | https://www.digikey.ch/en/products/detail/senseair/030-8-0006/10416533 |
+| BMP280 | BOSCH | Atmospheric pressure and temperature sensor | 4-10 | https://www.mouser.ch/ProductDetail/Seeed-Studio/101020192?qs=024T18Co8YdGd5l6wDffag%3D%3D|
+| SI7021 | Silicon Labs | Humidity and temperature sensor | 8-15 | https://www.mouser.ch/ProductDetail/Silicon-Labs/SI7015-A20-GM?qs=p9T7GgSe1IGDY%2FrAbLv4xw%3D%3D|
+| Raspberry Pi Pico W | Raspberry Pi | Microcontroller with WiFi | 5-12 |https://www.digikey.ch/en/products/detail/raspberry-pi/SC0918/16608263 |
+| TB6612FNG | Toshiba | Dual motor driver | 1-5 | https://www.mouser.ch/ProductDetail/Toshiba/TB6612FNGC8EL?qs=rsevcuukUAy2UalRuv4E%2FQ%3D%3D|
+| DS1307 | Maxim/Analog | Real-time clock | 3-6 | https://www.mouser.ch/ProductDetail/Analog-Devices-Maxim-Integrated/DS1307ZN%2bTR?qs=0Y9aZN%252BMVCXXDgd6v9FkqQ%3D%3D|
+| CD74HC4050 | Texas Instruments | Hex high-to-low level shifter | 1-3 | https://www.mouser.ch/ProductDetail/Texas-Instruments/CD74HC4050NSR?qs=xFfolx0DHx0NphgBW5EqrA%3D%3D|
+
+
+*Note: Prices are estimated in Swiss Francs and may vary by supplier, quantity, and market conditions. For current pricing and availability, please check the respective Swiss distributor websites. Some components may be available as breakout boards or development modules from distributors like Distrelec.ch as well.*
 
 ## Code sequence protocol
 
@@ -19,4 +35,78 @@ You can find the code in the following [repository](https://github.com/alexnaoki
 
 
 <img src="https://github.com/alexnaoki/SoilGasFlux/blob/main/media/code_sequence_protocol.png" width=100% height=100%>
+
+## Usage Example
+
+The `src/chamber_design.py` module provides tools for calculating minimum detectable flux (MDF) and optimizing chamber dimensions based on sensor specifications and environmental conditions.
+
+### Basic Usage
+
+```python
+from src.chamber_design import ChamberDesign, mdf_nickerson2016
+
+# Calculate minimum detectable flux for a specific chamber configuration
+mdf = mdf_nickerson2016(
+    Aa=30000,      # analytical accuracy [ppb]
+    tc=120,        # closure time [s]
+    freq=1,        # measurement frequency [Hz]
+    V=0.00628,     # chamber volume [m³] (π × 0.2² / 4 × 0.2)
+    A=0.0314,      # chamber surface area [m²] (π × 0.2² / 4)
+    P=101325,      # atmospheric pressure [Pa]
+    T=298.15       # temperature [K]
+)
+print(f"Minimum detectable flux: {mdf:.2f} nmol m⁻² s⁻¹")
+```
+
+### Chamber Design Optimization
+
+```python
+# Initialize chamber design with expected conditions
+chamber = ChamberDesign(
+    expected_flux_range=(500, 8000),    # expected flux range [nmol m⁻² s⁻¹]
+    temperature_range=(280, 300),       # temperature range [K]
+    pressure_range=(100000, 110000),    # pressure range [Pa]
+    sensors_frequency=1,                # sensor frequency [Hz]
+    sensors_accuracy=30000,             # sensor accuracy [ppb]
+    measurement_time=120                # measurement duration [s]
+)
+
+# Calculate minimal height for a given diameter
+chamber.minimal_height(diameter=0.25)  # diameter in meters
+
+# Estimate maximum chamber concentration during measurement
+chamber.estimate_max_chamber_concentration(diameter=0.2, height=0.2)
+```
+
+### Chamber Concentration Estimation
+
+You can also estimate the maximum CO₂ concentration that will be reached during a measurement:
+
+```python
+# Estimate concentration change for specific chamber dimensions
+chamber.estimate_max_chamber_concentration(
+    diameter=0.2,  # chamber diameter [m]
+    height=0.2     # chamber height [m]
+)
+```
+
+### Output Example
+```
+Minimal height of the chamber:
+height <= 0.XX m
+ratio:   X.XX cm
+
+Chamber volume: XXX.X cm3
+Chamber surface area: XX.X cm2
+Estimated final concentration during the measurement: XXX.X ppm
+```
+
+### Key Functions
+
+- `mdf_nickerson2016()`: Calculate minimum detectable flux based on Nickerson et al. (2016) methodology
+- `ChamberDesign.minimal_height()`: Determine optimal chamber height for given diameter and flux requirements
+- `ChamberDesign.estimate_max_chamber_concentration()`: Estimate maximum CO₂ concentration during measurement
+- `ChamberDesign.ratio_area_perimeter()`: Calculate area-to-perimeter ratio for chamber optimization
+- `dcdt_from_soilgasflux()`: Calculate concentration change rate from soil gas flux
+- `mole_fraction_water_vapor()`: Calculate water vapor mole fraction for humidity corrections
 
