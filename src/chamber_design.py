@@ -50,8 +50,40 @@ def chamber_properties(diameter, height):
     A: chamber surface area [m2]
     '''
     V = np.pi*diameter**2/4*height
-    A = np.pi*diameter*height
+    A = np.pi*diameter**2/4
     return V, A 
+
+def calculate_saturated_vapor_pressure(temperature):
+    '''
+    temperature: Celsius
+    '''
+    # Buck's equation
+    e_s = 0.61121*np.exp((18.678 - temperature/234.5)*(temperature/(257.14 + temperature))) # kPa
+    return e_s
+
+def mole_fraction_water_vapor(temperature, humidity, pressure):
+    e_s = calculate_saturated_vapor_pressure(temperature) #saturation vapor pressure in kPa
+    e = e_s * (humidity/100) # vapor pressure in kPa
+    
+    X_h2o = (e / pressure)*1000 # m mol/mol
+    return X_h2o
+
+def dcdt_from_soilgasflux(volume, area, p0, w0, t0, soilgasflux):
+    '''
+    volume [cm-3]
+    area [cm-2]
+    p0 [kPa]
+    w0 [mmol mol-1]
+    t0 [Celsius]
+    R = 8.314 [J⋅K−1⋅mol−1]
+    soilgasflux [umol m-2 s-1]
+
+    dcdt: [ppm s-1]
+    '''
+    R = 8.31446261815324 #J⋅K−1⋅mol−1
+
+    dcdt = soilgasflux * R * area * (t0+273.15)/(10*volume*p0*(1-w0/1000))
+    return dcdt
 
 class ChamberDesign:
     def __init__(self, expected_flux_range, temperature_range, pressure_range, sensors_frequency=1, sensors_accuracy=30*1000, measurement_time=120):
@@ -110,6 +142,35 @@ class ChamberDesign:
         perimeter = np.pi*diameter
         return area/perimeter
 
+    def estimate_max_chamber_concentration(self, diameter, height):
+        '''
+        
+        '''
+        V, A = chamber_properties(diameter, height)
+        print('Chamber volume: {:.1f} cm3'.format(V*1e6))
+        print('Chamber surface area: {:.1f} cm2'.format(A*1e4))
+        
+        
+        max_dcdt = dcdt_from_soilgasflux(volume=V*1e6, 
+                                         area=A*1e4, 
+                                         p0=self.pressure_max/1000, 
+                                         w0=mole_fraction_water_vapor(temperature=self.temperature_max-273.15, 
+                                                                      humidity=90, 
+                                                                      pressure=self.pressure_max/1000),
+                                         t0=self.temperature_max-273.15, 
+                                         soilgasflux=self.expected_flux_max/1000)
+        estimated_concentration_increase = max_dcdt * self.measurement_time
+        initial_concentration = 430 #ppm
+        final_concentration = initial_concentration + estimated_concentration_increase
+        
+        print('Estimated final concentration during the measurement: {:.1f} ppm'.format(final_concentration))
+        # print(max_dcdt)
+
+        
+        
+
+        
+
 
 if __name__ == '__main__':
     # a = mdf_nickerson2016(Aa=30*1000, tc=120, freq=1,
@@ -120,3 +181,4 @@ if __name__ == '__main__':
                       temperature_range=(280, 300), 
                       pressure_range=(100000, 110000))
     a.minimal_height(diameter=0.25)
+    a.estimate_max_chamber_concentration(diameter=0.2, height=0.2)
