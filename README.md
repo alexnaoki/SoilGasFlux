@@ -1,18 +1,44 @@
 # SoilGasFlux
+
 Hub regarding all content (design, FCS, microcontroller codes, etc)
+
 [![DOI](https://zenodo.org/badge/904940201.svg)](https://doi.org/10.5281/zenodo.14748701)
 
-<!-- ## Table of contents
-- [Raspberry Pi Pico W code](https://github.com/alexnaoki/SoilGasFlux-RaspberryPi)
-- [Chamber parametric design](https://cad.onshape.com/documents/81d348b54346ea1719aa28fc/w/b6c933126d12ebbc0499649b/e/b6b78fd96ae35c486c05966b?renderMode=0&uiState=68cd3d69b71714451e669da5)
-- [Flux calculation schema](https://github.com/alexnaoki/soilgasflux_RPiPico) -->
+## Table of Contents
 
+1. [Overview](#1-overview)
+2. [Parametric Chamber Design](#2-parametric-chamber-design)
+3. [Electronics Components](#3-electronics-components)
+4. [Code Sequence Protocol](#4-code-sequence-protocol)
+5. [Software Usage](#5-software-usage)
+   - [5.1 Basic Usage](#51-basic-usage)
+   - [5.2 Chamber Design Optimization](#52-chamber-design-optimization)
+   - [5.3 Chamber Concentration Estimation](#53-chamber-concentration-estimation)
+   - [5.4 Key Functions](#54-key-functions)
 
-## Parametric chamber design
-You can find the Open parametric chamber deisng in the following [Onshape](https://cad.onshape.com/documents/81d348b54346ea1719aa28fc/w/b6c933126d12ebbc0499649b/e/b6b78fd96ae35c486c05966b?renderMode=0&uiState=68cd3d69b71714451e669da5) file
+## 1. Overview
+
+The SoilGasFlux project is a comprehensive system for measuring soil gas flux using automated chamber methods. This repository contains the design files, component specifications, software implementation, and usage documentation for building and operating a soil gas flux measurement system.
+
+Key features:
+- Parametric chamber design with optimization tools
+- Automated sensor control and data collection
+- Real-time CO₂ concentration monitoring
+- Minimum detectable flux calculations
+- Environmental condition monitoring (temperature, pressure, humidity)
+
+## 2. Parametric Chamber Design
+You can find the open parametric chamber design in the following [Onshape](https://cad.onshape.com/documents/81d348b54346ea1719aa28fc/w/b6c933126d12ebbc0499649b/e/b6b78fd96ae35c486c05966b?renderMode=0&uiState=68cd3d69b71714451e669da5) file.
+
+The chamber design is fully parametric, allowing for optimization based on:
+- Expected soil gas flux ranges
+- Environmental conditions (temperature, pressure)
+- Sensor specifications and accuracy requirements
+- Measurement duration constraints
+
 <img src="https://github.com/alexnaoki/SoilGasFlux/blob/main/media/chamber_open.png" width=50% height=50%>
 
-## Electronics Components
+## 3. Electronics Components
 
 The following table lists the electronic components used in the soil gas flux measurement system:
 
@@ -29,18 +55,24 @@ The following table lists the electronic components used in the soil gas flux me
 
 *Note: Prices are estimated in Swiss Francs and may vary by supplier, quantity, and market conditions. For current pricing and availability, please check the respective Swiss distributor websites. Some components may be available as breakout boards or development modules from distributors like Distrelec.ch as well.*
 
-## Code sequence protocol
+## 4. Code Sequence Protocol
 
-You can find the code in the following [repository](https://github.com/alexnaoki/SoilGasFlux-RaspberryPi).
+The measurement protocol follows a structured sequence for automated soil gas flux measurements. You can find the complete microcontroller implementation in the following [repository](https://github.com/alexnaoki/SoilGasFlux-RaspberryPi).
 
+The protocol includes:
+- Chamber deployment and sealing
+- Sensor initialization and calibration
+- Continuous data logging during measurement period
+- Data transmission and storage
+- Chamber opening and system reset
 
 <img src="https://github.com/alexnaoki/SoilGasFlux/blob/main/media/code_sequence_protocol.png" width=100% height=100%>
 
-## Usage Example
+## 5. Software Usage
 
 The `src/chamber_design.py` module provides tools for calculating minimum detectable flux (MDF) and optimizing chamber dimensions based on sensor specifications and environmental conditions.
 
-### Basic Usage
+### 5.1 Basic Usage
 
 ```python
 from src.chamber_design import ChamberDesign, mdf_nickerson2016
@@ -58,7 +90,7 @@ mdf = mdf_nickerson2016(
 print(f"Minimum detectable flux: {mdf:.2f} nmol m⁻² s⁻¹")
 ```
 
-### Chamber Design Optimization
+### 5.2 Chamber Design Optimization
 
 ```python
 # Initialize chamber design with expected conditions
@@ -78,7 +110,7 @@ chamber.minimal_height(diameter=0.25)  # diameter in meters
 chamber.estimate_max_chamber_concentration(diameter=0.2, height=0.2)
 ```
 
-### Chamber Concentration Estimation
+### 5.3 Chamber Concentration Estimation
 
 You can also estimate the maximum CO₂ concentration that will be reached during a measurement:
 
@@ -101,7 +133,7 @@ Chamber surface area: XX.X cm2
 Estimated final concentration during the measurement: XXX.X ppm
 ```
 
-### Key Functions
+### 5.4 Key Functions
 
 - `mdf_nickerson2016()`: Calculate minimum detectable flux based on Nickerson et al. (2016) methodology
 - `ChamberDesign.minimal_height()`: Determine optimal chamber height for given diameter and flux requirements
