@@ -8,13 +8,13 @@ from pivy import coin
 CONFIG = json.loads(r'''{
   "items": [
     {"n": 1, "g": "A", "name": "Soil ring", "spec": "Lower cylinder", "labelAt": [166, 552], "point": [318, 570]},
-    {"n": 2, "g": "A", "name": "One-piece base", "spec": "Part 5", "labelAt": [623, 458], "point": [502, 463]},
-    {"name": "Base O-ring", "spec": "Size unconfirmed", "g": "A", "labelAt": [178, 411], "point": [313, 407], "n": 3},
+    {"n": 2, "g": "A", "name": "One-piece base", "spec": "Part 5", "labelAt": [174, 458], "point": [318, 461]},
+    {"n": 3, "g": "A", "name": "Base O-ring", "spec": "Size unconfirmed", "labelAt": [178, 411], "point": [313, 407]},
     {"n": 4, "g": "A", "name": "Acrylic tube", "spec": "Chamber wall", "labelAt": [164, 295], "point": [323, 304]},
-    {"n": 5, "g": "A", "name": "Top collar", "spec": "3 mm plate", "labelAt": [610, 167], "point": [486, 162]},
-    {"n": 6, "g": "A", "name": "Lid housing", "spec": "Mechanical shell", "labelAt": [174, 114], "point": [366, 118]},
-    {"n": 7, "g": "A", "name": "Neoprene seal", "spec": "~10 × 4 mm free", "labelAt": [603, 66], "point": [475, 62]},
-    {"n": 8, "g": "A", "name": "Lid", "spec": "3 mm plate", "labelAt": [183, 22], "point": [327, 22]},
+    {"n": 5, "g": "A", "name": "Top collar", "spec": "3 mm plate", "labelAt": [610, 170], "point": [486, 165]},
+    {"n": 6, "g": "A", "name": "Sensor box", "spec": "See sheet J", "labelAt": [174, 114], "point": [394, 118]},
+    {"n": 7, "g": "A", "name": "Neoprene seal", "spec": "~10 × 4 mm free", "labelAt": [603, 62], "point": [475, 58]},
+    {"n": 8, "g": "A", "name": "Lid", "spec": "Ø207 × 3", "labelAt": [183, 22], "point": [327, 22]},
     {"n": 9, "g": "B", "name": "Base block 1", "spec": "Retainer", "labelAt": [706, 468], "point": [605, 469]},
     {"n": 10, "g": "B", "name": "B1  Screw 1", "spec": "M4 × 25", "labelAt": [459, 384.579116153061], "point": [573.2132108994726, 365.579116153061]},
     {"n": 11, "g": "B", "name": "B1  Screw 2", "spec": "M4 × 25", "labelAt": [699, 374.1160057743193], "point": [605.3512141413726, 355.1160057743193]},
@@ -82,10 +82,10 @@ CONFIG = json.loads(r'''{
     {"n": 73, "g": "F", "name": "Retaining nut 3", "spec": "M4", "labelAt": [577, 33], "point": [512, 57]},
     {"n": 74, "g": "G", "name": "Printed arm 1", "spec": "Studio part 2", "labelAt": [722, 199], "point": [595, 211]},
     {"n": 75, "g": "G", "name": "Printed arm 2", "spec": "Studio part 1", "labelAt": [722, 491], "point": [595, 503]},
-    {"n": 76, "g": "G", "name": "Lid screw 1", "spec": "M4 × 12", "labelAt": [100.95720535680414, 43.41612787038281], "point": [178.95720535680414, 43.41612787038281]},
-    {"n": 77, "g": "G", "name": "Lid screw 2", "spec": "M4 × 12", "labelAt": [374.21264561611133, 71.72053952809293], "point": [296.21264561611133, 71.72053952809293]},
-    {"n": 78, "g": "G", "name": "Lid screw 3", "spec": "M4 × 12", "labelAt": [100.95720584874076, 335.4161278449732], "point": [178.95720584874076, 335.4161278449732]},
-    {"n": 79, "g": "G", "name": "Lid screw 4", "spec": "M4 × 12", "labelAt": [374.21264610804815, 363.7205395026833], "point": [296.21264610804815, 363.7205395026833]},
+    {"n": 76, "g": "G", "name": "Lid screw 1", "spec": "M4 × 16", "labelAt": [100.95720535680414, 43.41612787038281], "point": [178.95720535680414, 43.41612787038281]},
+    {"n": 77, "g": "G", "name": "Lid screw 2", "spec": "M4 × 16", "labelAt": [374.21264561611133, 71.72053952809293], "point": [296.21264561611133, 71.72053952809293]},
+    {"n": 78, "g": "G", "name": "Lid screw 3", "spec": "M4 × 16", "labelAt": [100.95720584874076, 335.4161278449732], "point": [178.95720584874076, 335.4161278449732]},
+    {"n": 79, "g": "G", "name": "Lid screw 4", "spec": "M4 × 16", "labelAt": [374.21264610804815, 363.7205395026833], "point": [296.21264610804815, 363.7205395026833]},
     {"n": 80, "g": "G", "name": "Lid nut 1", "spec": "M4", "labelAt": [100.95720535680414, 246.0654378474821], "point": [178.95720535680414, 246.0654378474821]},
     {"n": 81, "g": "G", "name": "Lid nut 2", "spec": "M4", "labelAt": [374.21264561611133, 274.3698495051924], "point": [296.21264561611133, 274.3698495051924]},
     {"n": 82, "g": "G", "name": "Lid nut 3", "spec": "M4", "labelAt": [100.95720584874076, 538.0654378220726], "point": [178.95720584874076, 538.0654378220726]},
@@ -107,18 +107,30 @@ CONFIG = json.loads(r'''{
     {"n": 98, "g": "I", "name": "Tube screw 2", "spec": "M3", "labelAt": [731, 130], "point": [690, 70.95]},
     {"n": 99, "g": "I", "name": "Linkage bracket", "spec": "Part 14", "labelAt": [109, 325], "point": [271, 348]},
     {"n": 100, "g": "I", "name": "Mirrored bracket", "spec": "Mirror of 14", "labelAt": [699, 249], "point": [547, 329]},
-    {"n": 101, "g": "I", "name": "Lower cross pin", "spec": "Ø4 × 30", "labelAt": [121, 549], "point": [151, 439]}
+    {"n": 101, "g": "I", "name": "Lower cross pin", "spec": "Ø4 × 30", "labelAt": [121, 549], "point": [151, 439]},
+    {"n": 102, "g": "J", "name": "Housing", "spec": "Part 3", "labelAt": [264, 102], "point": [327, 205], "code": "006A", "key": "Sensor006A"},
+    {"n": 103, "g": "J", "name": "Lower cover", "spec": "Part 5", "labelAt": [614, 570], "point": [451, 557], "code": "006B", "key": "Sensor006B"},
+    {"n": 104, "g": "J", "name": "Cover O-ring", "spec": "Size unconfirmed", "labelAt": [186, 383], "point": [315, 330], "code": "006C", "key": "Sensor006C"},
+    {"n": 105, "g": "J", "name": "Sensor PCB", "spec": "sensor_v4", "labelAt": [74, 111], "point": [77, 218], "code": "006D", "key": "Sensor006D"},
+    {"n": 106, "g": "J", "name": "CO₂ sensor PCB", "spec": "K30", "labelAt": [163, 438], "point": [331, 417], "code": "006E", "key": "Sensor006E"},
+    {"n": 107, "g": "J", "name": "Side cable gland", "spec": "Three pieces", "labelAt": [728, 140], "point": [655, 212], "code": "006F", "key": "Sensor006F"},
+    {"n": 108, "g": "J", "name": "M12 receptacle", "spec": "10-04040", "labelAt": [279, 47], "point": [414, 48], "code": "006G", "key": "Sensor006G"},
+    {"n": 109, "g": "J", "name": "Retaining nut", "spec": "Inside the box", "labelAt": [683, 76], "point": [563, 94], "code": "006H", "key": "Sensor006H"},
+    {"n": 110, "g": "J", "name": "PCB O-ring 1", "spec": "Size unconfirmed", "labelAt": [126, 345], "point": [151, 275], "code": "006I", "key": "Sensor006I"},
+    {"n": 111, "g": "J", "name": "PCB O-ring 2", "spec": "Size unconfirmed", "labelAt": [190, 128], "point": [223, 216], "code": "006J", "key": "Sensor006J"},
+    {"n": 112, "g": "J", "name": "K30 edge seal", "spec": "Ø1 mm cord", "labelAt": [513, 463], "point": [410, 477], "code": "006K", "key": "Sensor006K"}
   ],
   "groups": {
-    "A": {"title": "Chamber body and lid", "cam": [30, 10, 0.84], "notes": ["Seat the O-ring in the base groove directly under the acrylic tube. The groove is 3 mm wide and 1.3 mm deep. Confirm the free O-ring size before ordering.", "The separate neoprene strip follows the underside of the lid. The housing is shown without electronics."], "lines": [[[313, 29], [313, 550]], [[477, 29], [477, 550]]], "ids": [1, 2, 3, 4, 5, 6, 7, 8]},
+    "A": {"title": "Chamber body and lid", "cam": [30, 10, 0.84], "notes": ["Align the tabs of box 006 under lid 008. Sheet J shows the two boards, the M12 socket through the lid and the four sensor box seals.", "Fit neoprene strip 007 around the underside of the lid. Keep it clear of the enclosure tabs.", "Seat O-ring 003 in the base groove under tube 004. The groove is 3 mm wide and 1.3 mm deep. Confirm the free O-ring size before ordering."], "lines": [[[313, 29], [313, 550]], [[477, 29], [477, 550]]], "ids": [1, 2, 3, 4, 5, 6, 7, 8]},
     "B": {"title": "Base retaining blocks", "cam": [0, 19, 3.03], "notes": ["Each block uses two screws and two nuts. The four block numbers follow the source assembly.", "The base and flange total 22 mm. A 25 mm screw leaves 3 mm for the modeled 3.2 mm nut. Check thread engagement. A 20 mm screw falls short."], "lines": [[[573.2132108994726, 366.579116153061], [573.2132108994726, 561.579116153061]], [[605.3512141413726, 356.1160057743193], [605.3512141413726, 551.1160057743193]], [[185.64878586108983, 47.88399422518742], [185.64878586108983, 242.88399422518742]], [[217.78678909995983, 37.42088384644572], [217.78678909995983, 232.42088384644572]], [[217.7867890321625, 366.5791161548993], [217.7867890321625, 561.5791161548993]], [[185.64878586601247, 356.1160057524823], [185.64878586601247, 551.1160057524824]], [[605.3512141401962, 47.8839942478763], [605.3512141401962, 242.8839942478763]], [[573.2132109740462, 37.4208838444728], [573.2132109740462, 232.4208838444728]]], "ids": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]},
     "C": {"title": "Actuator and cable entry", "cam": [43, 18, 2.22], "notes": ["The bottom screw passes through both base tabs and the actuator eye. The 35 mm length is provisional.", "The housing has a 16 mm port in a 2 mm wall. The locknut sits inside and the sealing washer sits outside. Confirm the gland and cable size."], "lines": [[[47, 505], [268, 432]], [[410, 79], [410, 192]], [[283.537538941036, 153.8931246715403], [703.4229875509219, 438.69512122575986]]], "ids": [29, 30, 31, 32, 33, 34, 35, 36, 37, 38]},
     "D": {"title": "Guide shafts and springs", "cam": [65, 20, 2.22], "notes": ["The guide shafts have externally threaded M8 ends. The two M8 nuts replace the shaft collars.", "Place one spring on each outer screw. The horizontal M4 passes through the lower lugs, adapter and actuator eye. The spring dimensions and screw lengths need confirmation."], "lines": [[[105, 61], [105, 191]], [[208, 61], [208, 191]], [[464, 72], [464, 515]], [[602, 48], [602, 483]], [[347, 565], [718, 505]], [[548, 390], [548, 551]]], "ids": [39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]},
     "E": {"title": "Collar bracket and hinge", "cam": [41, 32, 5.0], "notes": ["Fit the bracket to the collar with the center screw between the guide shafts. The two larger holes receive the M8 shafts.", "Three horizontal M4 screws join the upright bracket to the fixed leaf. Use the 12 or 16 mm length fitted on the chamber."], "lines": [[[305, 70], [305, 519]], [[114.671070873107, 231.42722563298807], [571.0637337503717, 441.8247057192686]], [[193.3981543519679, 183.4350081776198], [649.7908172292327, 393.83248826390036]], [[272.12523783082884, 135.4427907222515], [728.5179007080936, 345.840270808532]]], "ids": [54, 55, 56, 57, 58, 59, 60, 61, 62, 63]},
     "F": {"title": "Flat bar and spacer nuts", "cam": [77, 17, 4.88], "notes": ["The complete hinge (055) appears again for orientation. Fit one spacer nut per screw between its moving leaf and the flat bar.", "The gold nuts fill the 3 mm gap. Fit a separate retaining nut above each of the three mounting holes."], "lines": [[[284, 581], [284, 71]], [[398, 573], [398, 63]], [[512, 565], [512, 55]]], "ids": [64, 65, 66, 67, 68, 69, 70, 71, 72, 73], "ref": {"pos": [397.99999997969184, 400.3326295105857], "point": [274, 454], "labelAt": [115, 478], "offset": [22.664068849253447, -30.779152308320942, -94.87759899699013], "key": "Review15"}},
-    "G": {"title": "Printed arms and lid mounts", "cam": [28, 27, 3.32], "notes": ["Each printed arm has two recessed holes at the lid end. Fit one M4 screw at each hole and a nut below the acrylic lid.", "The lid is item 008 on sheet A. The wedge holes at the opposite end take longer screws, shown on sheet H."], "lines": [[[178.95720535680414, 29.41612787038281], [178.95720535680414, 246.4161278703828]], [[296.21264561611133, 57.72053952809293], [296.21264561611133, 274.7205395280929]], [[178.95720584874076, 321.4161278449732], [178.95720584874076, 538.4161278449732]], [[296.21264610804815, 349.7205395026833], [296.21264610804815, 566.7205395026833]]], "ids": [74, 75, 76, 77, 78, 79, 80, 81, 82, 83]},
+    "G": {"title": "Printed arms and lid mounts", "cam": [28, 27, 3.32], "notes": ["Pass screws 076–079 through the recessed arm holes, the Ø207 mm lid (008) and the four tabs of enclosure 006. Seat nuts 080–083 beneath the tabs.", "The 3 mm tabs bring the stack to 9 mm before the nut. The 16 mm screws shown project 3.8 mm beyond the modeled nuts. Verify the length on the build."], "lines": [[[178.95720535680414, 29.41612787038281], [178.95720535680414, 246.4161278703828]], [[296.21264561611133, 57.72053952809293], [296.21264561611133, 274.7205395280929]], [[178.95720584874076, 321.4161278449732], [178.95720584874076, 538.4161278449732]], [[296.21264610804815, 349.7205395026833], [296.21264610804815, 566.7205395026833]]], "ids": [74, 75, 76, 77, 78, 79, 80, 81, 82, 83]},
     "H": {"title": "Short wedges and arm screws", "cam": [22, 21, 8.35], "notes": ["Fit one short wedge under each printed arm above the flat bar. Adjust the two tapers together to change how the lid closes.", "The drawing shows 20 mm screws. Check the 20 or 25 mm choice against the actual assembly and clearance at the hinge."], "lines": [[[170, 114], [170, 515]], [[244, 126], [244, 527]], [[559, 114], [559, 515]], [[633, 126], [633, 527]]], "ids": [84, 85, 86, 87, 88, 89, 90, 91, 92, 93]},
-    "I": {"title": "Lever tube and mirrored links", "cam": [64, 21, 3.08], "notes": ["The two M3 screws thread through the arm inserts and enter the tube from opposite ends. The reported projection is about 10 mm per end.", "Use the kept link (review item 31) and its mirror. Their narrow ends share the cross pin in the upper guide plate."], "lines": [[[71, 179], [737, 63]], [[250, 418], [485, 377]], [[249, 281], [544, 230]], [[249, 418], [155, 435]]], "ids": [94, 95, 96, 97, 98, 99, 100, 101]}
+    "I": {"title": "Lever tube and mirrored links", "cam": [64, 21, 3.08], "notes": ["The two M3 screws thread through the arm inserts and enter the tube from opposite ends. The reported projection is about 10 mm per end.", "Use the kept link (review item 31) and its mirror. Their narrow ends share the cross pin in the upper guide plate."], "lines": [[[71, 179], [737, 63]], [[250, 418], [485, 377]], [[249, 281], [544, 230]], [[249, 418], [155, 435]]], "ids": [94, 95, 96, 97, 98, 99, 100, 101]},
+    "J": {"title": "Sensor box and PCBs", "cam": [132, -22, 2.32], "ids": [102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112], "notes": ["Fit 006I and 006J at the two sensor_v4 ports. Seat the 1 mm cord 006K around the K30 window. Keep 006C in the perimeter groove."]}
   },
   "hero": [32, 11, 0.84],
   "legend": {"A": [[38, 259], [118, 267]], "B": [[364, 410], [320, 477]], "C": [[541, 587], [554, 496]], "D": [[681, 342], [602, 304]], "E": [[290, 248], [365, 237]], "F": [[584, 58], [524, 64]], "G": [[305, 161], [321, 98]], "H": [[428, 195], [413, 146]], "I": [[759, 295], [731, 221]]}
@@ -143,7 +155,7 @@ def find():
         if not target.is_file():
             raise FileNotFoundError(f'Keep the chamber model beside this macro. Missing {target}')
         doc = A.openDocument(str(target))
-    if not doc.getObject('Part101') or not hasattr(doc.Part101, 'DetailVector'):
+    if not doc.getObject('Sensor006K') or not doc.getObject('Part101') or not hasattr(doc.Part101, 'DetailVector'):
         raise RuntimeError(f'Expected the numbered chamber assembly in {target}')
     A.setActiveDocument(doc.Name)
     return doc
@@ -162,7 +174,7 @@ class AssemblyPanel(QtWidgets.QDockWidget):
         self.ov=None
         self.nodes={}
         self.data=CONFIG['items']
-        self.objects={m['n']:doc.getObject('Part%03d'%m['n']) for m in self.data}
+        self.objects={m['n']:doc.getObject(m.get('key','Part%03d'%m['n'])) for m in self.data}
         self.cam='All'
         self.listed=[]
         self.wrap=QtWidgets.QWidget()
@@ -213,10 +225,10 @@ class AssemblyPanel(QtWidgets.QDockWidget):
         self.wrap.setEnabled(A.ActiveDocument==self.doc)
     def section(self,*_):
         self.cam=self.where.currentData()
-        self.listed=[m for m in self.data if self.cam=='All' or m['g']==self.cam or (self.cam=='F' and m['n']==55)]
+        self.listed=[m for m in self.data if (self.cam=='All' and m['g']!='J') or m['g']==self.cam or (self.cam=='F' and m['n']==55)]
         self.selector.blockSignals(True);self.selector.clear()
         self.selector.addItem('All items in view',0)
-        for m in self.listed:self.selector.addItem('%03d   %s'%(m['n'],m['name']),m['n'])
+        for m in self.listed:self.selector.addItem(m.get('code','%03d'%m['n'])+'   '+m['name'],m['n'])
         self.selector.blockSignals(False)
         self.only.blockSignals(True);self.only.setChecked(False);self.only.blockSignals(False)
         self.slider.blockSignals(True);self.slider.setValue(100);self.slider.blockSignals(False)
@@ -230,7 +242,7 @@ class AssemblyPanel(QtWidgets.QDockWidget):
             o=self.objects[n]
             G.Selection.addSelection(o)
             m=self.data[n-1]
-            self.description.setText('%03d    %s    ·    %s    ·    Sheet %s'%(n,m['name'],m['spec'],m['g']))
+            self.description.setText('%s    %s    ·    %s    ·    Sheet %s'%(m.get('code','%03d'%n),m['name'],m['spec'],m['g']))
         elif self.cam=='All':self.description.setText('Choose a sheet for individual numbers. Use the slider to see where the parts fit.')
         else:self.description.setText(CONFIG['groups'][self.cam]['notes'][0])
         self.changed()
@@ -246,6 +258,8 @@ class AssemblyPanel(QtWidgets.QDockWidget):
         n=self.selector.currentData() or 0
         isolate=self.only.isChecked() and n
         visible={m['n'] for m in self.listed if not isolate or m['n']==n}
+        # The panel socket travels with the lid in the full chamber.
+        if not isolate and self.cam in ('All','A'):visible.add(108)
         bounds=A.BoundBox()
         for i,o in self.objects.items():
             if i not in self.nodes:
@@ -255,6 +269,7 @@ class AssemblyPanel(QtWidgets.QDockWidget):
             if o.Visibility!=(i in visible):o.Visibility=i in visible
             if i not in visible:continue
             amount=o.ExplodeVector if self.cam=='All' else o.DetailVector
+            if self.cam=='A' and i==108:amount=self.objects[8].DetailVector
             if self.cam=='F' and i==55:amount=pin(CONFIG['groups']['F']['ref']['offset'])
             delta=amount*f-o.ExplodeVector
             self.nodes[i].translation.setValue(*delta)
@@ -295,7 +310,7 @@ class AssemblyPanel(QtWidgets.QDockWidget):
             pairs=[]
             for m in self.listed:
                 side=CONFIG['groups']['F']['ref'] if self.cam=='F' and m['n']==55 else m
-                pairs.append(('%03d'%m['n'],side['labelAt'],side['point']))
+                pairs.append((m.get('code','%03d'%m['n']),side['labelAt'],side['point']))
         def point(uv):return A.Vector(127,106,207)+rot.multVec(A.Vector((uv[0]-400)/s,(312-uv[1])/s,2))
         self.ov=coin.SoAnnotation()
         layer=coin.SoSeparator();self.ov.addChild(layer)
@@ -319,7 +334,8 @@ class AssemblyPanel(QtWidgets.QDockWidget):
             self.detach()
             for i,o in self.objects.items():
                 if i in self.nodes and o.ViewObject.RootNode.findChild(self.nodes[i])>=0:o.ViewObject.RootNode.removeChild(self.nodes[i])
-                if not o.Visibility:o.Visibility=True
+                restore=i<=101 or i==108
+                if o.Visibility!=restore:o.Visibility=restore
         if getattr(G,'_sgfExplode',None) is self:G._sgfExplode=None
         super().closeEvent(event)
 doc=find()

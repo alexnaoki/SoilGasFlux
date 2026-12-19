@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="510" viewBox="0 0 1200 510" role="img" aria-labelledby="title description">
+  <title id="title">Lever tube and M3 screws</title>
+  <desc id="description">Lengthwise section. Each printed arm carries an insert. An M3 screw projects about 10 mm from each insert into the adjacent end of the hollow tube. The paired links pivot on the outside of the tube.</desc>
+  <defs>
+    <g id="end" stroke="#1d4051" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M145 155h50v78.25h-50z M145 271.75h50V350h-50z" fill="#92bbce"/>
+      <path d="M145 233.25h50v4.25h-50z M145 267.5h50v4.25h-50z" fill="#e6ae4f" stroke="#945714" stroke-width="1.1"/>
+      <path d="M118 225h27v12.5h150v30H145V280h-27v-15h15v-25h-15z" fill="#91a0ad"/>
+      <path d="M369 192.5h230V220H369z M369 285h230v27.5H369z" fill="#e9aa6a" stroke="#99581e"/>
+      <path d="M195 278v92M295 278v92M195 362h100m-105 5 10-10m90 10 10-10" fill="none" stroke="#69808e"/>
+    </g>
+  </defs>
+  <rect width="1200" height="510" fill="#fff"/>
+  <g font-family="Helvetica,Arial,sans-serif" fill="#173748">
+    <text x="42" y="46" font-size="30" font-weight="bold">Lever tube and M3 screws</text>
+    <text x="1158" y="45" font-size="19" text-anchor="end" fill="#506779">Lengthwise section through the arm pivots</text>
+    <path d="M42 68H1158M42 445H1158" fill="none" stroke="#d7e2e4" stroke-width="1.5"/>
+    <path d="M195 148V100M1005 148V100M195 110H474M726 110H1005M190 115l10-10M1000 115l10-10" fill="none" stroke="#69808e" stroke-width="1.5"/>
+    <text x="600" y="117" font-size="21" font-weight="bold" text-anchor="middle">81 mm between ribs</text>
+    <path d="M195 222.5H1005v14H195zM195 268.5H1005v14H195z" fill="#439b96" stroke="#195d60" stroke-width="1.4"/>
+    <use xlink:href="#end"/>
+    <use xlink:href="#end" transform="translate(1200 0) scale(-1 1)"/>
+    <path d="M64 252.5H1136" fill="none" stroke="#536a76" stroke-dasharray="16 5 3 5" stroke-width="1"/>
+    <g font-size="19" font-weight="bold">
+      <text x="46" y="143">Arm rib</text>
+      <text x="210" y="171" fill="#885010">M3 insert</text>
+      <text x="600" y="166" text-anchor="middle" fill="#8b4c12">Mirrored links</text>
+      <text x="960" y="164" text-anchor="end" fill="#146564">Hollow tube</text>
+      <text x="1155" y="184" text-anchor="end">M3 screw</text>
+    </g>
+    <g fill="none" stroke-width="1.8">
+      <path d="M87 151v15l82 28M1115 192v16l-42 26" stroke="#33576b"/>
+      <path d="M258 179v22l-84 34" stroke="#a2641a"/>
+      <path d="M535 172l-38 29M665 172l38 29" stroke="#93511e"/>
+      <path d="M933 173l21 56" stroke="#13665f"/>
+    </g>
+    <g font-size="19" text-anchor="middle">
+      <text x="245" y="391" font-weight="bold">≈10 mm</text>
+      <text x="955" y="391" font-weight="bold">≈10 mm</text>
+      <text x="245" y="415" fill="#506779">Screw entry</text>
+      <text x="955" y="415" fill="#506779">Screw entry</text>
+      <text x="600" y="380" font-weight="bold" fill="#146564">Tube outside diameter ≈6 mm</text>
+      <text x="600" y="409" fill="#506779">Check the bore against the M3 screws.</text>
+    </g>
+    <text x="42" y="480" font-size="17" fill="#506779">SoilGasFlux  /  The rib spacing comes from CAD. Screw entry and tube diameter are estimates. Thread profiles are omitted.</text>
+  </g>
+</svg>

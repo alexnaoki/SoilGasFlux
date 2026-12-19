@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Actuator connection to the lower guide plate</title>
+  <desc id="desc">Section along the horizontal M4 screw. The green lower guide plate has two lugs. The amber walls of Part 4 straddle the flat end of the actuator. The screw passes through all five holes and a nut secures it on the far side.</desc>
+  <rect width="1200" height="620" fill="#fff"/>
+  <g font-family="Helvetica,Arial,sans-serif" fill="#173748">
+    <text x="42" y="49" font-size="30" font-weight="bold">Actuator connection</text>
+    <text x="1158" y="48" font-size="19" text-anchor="end" fill="#506779">Section along the horizontal M4 screw</text>
+    <path d="M42 74H1158M42 551H1158" stroke="#c6d7df" stroke-width="1.5"/>
+    <g transform="translate(50 0)">
+      <g stroke="#1d4051" stroke-width="1.8" stroke-linejoin="round">
+        <path fill="#9acec3" d="M30 105V225H230A60 60 0 0 1 289.8 280H390V225H710V280H810.2A60 60 0 0 1 870 225H1070V105Z M290 370H390V425H290Z M710 370H810V425H710Z"/>
+        <path fill="#ffb748" stroke="#935918" d="M405 225V280H480V225Z M620 225V280H695V225Z M405 370V425H480V370Z M620 370V425H695V370Z"/>
+        <path fill="#afc7de" d="M460 525H640V445H610V365H490V445H460Z M490 285V232.1H610V285Z"/>
+        <path fill="#889eb3" d="M282 365H982V285H282V255H202V295H244V355H202V395H282Z"/>
+        <path fill="#667e96" d="M818 365V395H882V365Z M818 255H882V285H818Z"/>
+      </g>
+      <path d="M169 325H1010" stroke="#2d4f64" stroke-width="1.3" stroke-dasharray="15 5 3 5"/>
+      <g font-size="23" font-weight="bold" text-anchor="middle">
+        <text x="550" y="158">Lower guide plate</text>
+        <text x="550" y="190" font-size="18" font-weight="normal">Two lugs with Ø4.5 mm holes</text>
+      </g>
+      <g fill="none" stroke="#264a61" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M153 283H190L222 274M972 266H920L853 271"/>
+        <path d="M299 473H364L441 397M764 473H684L574 422"/>
+      </g>
+      <g fill="#264a61">
+        <circle cx="222" cy="274" r="4"/><circle cx="853" cy="271" r="4"/>
+        <circle cx="441" cy="397" r="4"/><circle cx="574" cy="422" r="4"/>
+      </g>
+      <g font-size="23" font-weight="bold">
+        <text x="30" y="290">M4 screw</text>
+        <text x="985" y="274">M4 nut</text>
+        <text x="70" y="480" fill="#874f12">Part 4 · Adapter</text>
+        <text x="780" y="480">Flat actuator end</text>
+      </g>
+      <g font-size="19" fill="#506779">
+        <text x="70" y="509">7 mm slot between the walls</text>
+        <text x="780" y="509">Eye aligned with the screw</text>
+      </g>
+    </g>
+    <text x="600" y="590" font-size="19" text-anchor="middle" fill="#506779">The tip thickness, screw length and head style are illustrative. Check the fit at both rounded lugs.</text>
+  </g>
+</svg>

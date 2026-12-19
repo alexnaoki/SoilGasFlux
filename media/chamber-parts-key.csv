@@ -1,0 +1,102 @@
+﻿Item,Sheet,Group,Name,Specification (mm),Original FreeCAD object,Original review label,Quantity
+001,A,Chamber body and lid,Soil ring,Lower cylinder,Review04,04  Soil ring,1
+002,A,Chamber body and lid,One-piece base,Part 5,BaseRing,11–14  Continuous interface | Part 5,1
+003,A,Chamber body and lid,Base O-ring,Size unconfirmed,BaseSeal,Base O-ring,1
+004,A,Chamber body and lid,Acrylic tube,Chamber wall,Review01,01  Acrylic tube,1
+005,A,Chamber body and lid,Top collar,3 mm plate,Review02,02  Top collar,1
+006,A,Chamber body and lid,Sensor box,See sheet J,Review05,05  Sensor box | latest Copy 1,1
+007,A,Chamber body and lid,Neoprene seal,~10 × 4 mm free,FoamRing,Neoprene foam tape | underside,1
+008,A,Chamber body and lid,Lid,Ø207 × 3,Review03,03  Lid,1
+009,B,Base retaining blocks,Base block 1,Retainer,Review07,07  Interface block 1,1
+010,B,Base retaining blocks,B1  Screw 1,M4 × 25,Base11Screw,Block 1 · 1 | M4 screw,1
+011,B,Base retaining blocks,B1  Screw 2,M4 × 25,Base12Screw,Block 1 · 2 | M4 screw,1
+012,B,Base retaining blocks,B1  Nut 1,M4,Base11Nut,Block 1 · 1 | M4 nut,1
+013,B,Base retaining blocks,B1  Nut 2,M4,Base12Nut,Block 1 · 2 | M4 nut,1
+014,B,Base retaining blocks,Base block 2,Retainer,Review08,08  Interface block 2,1
+015,B,Base retaining blocks,B2  Screw 1,M4 × 25,Base21Screw,Block 2 · 1 | M4 screw,1
+016,B,Base retaining blocks,B2  Screw 2,M4 × 25,Base22Screw,Block 2 · 2 | M4 screw,1
+017,B,Base retaining blocks,B2  Nut 1,M4,Base21Nut,Block 2 · 1 | M4 nut,1
+018,B,Base retaining blocks,B2  Nut 2,M4,Base22Nut,Block 2 · 2 | M4 nut,1
+019,B,Base retaining blocks,Base block 3,Retainer,Review09,09  Interface block 3,1
+020,B,Base retaining blocks,B3  Screw 1,M4 × 25,Base31Screw,Block 3 · 1 | M4 screw,1
+021,B,Base retaining blocks,B3  Screw 2,M4 × 25,Base32Screw,Block 3 · 2 | M4 screw,1
+022,B,Base retaining blocks,B3  Nut 1,M4,Base31Nut,Block 3 · 1 | M4 nut,1
+023,B,Base retaining blocks,B3  Nut 2,M4,Base32Nut,Block 3 · 2 | M4 nut,1
+024,B,Base retaining blocks,Base block 4,Retainer,Review10,10  Interface block 4,1
+025,B,Base retaining blocks,B4  Screw 1,M4 × 25,Base41Screw,Block 4 · 1 | M4 screw,1
+026,B,Base retaining blocks,B4  Screw 2,M4 × 25,Base42Screw,Block 4 · 2 | M4 screw,1
+027,B,Base retaining blocks,B4  Nut 1,M4,Base41Nut,Block 4 · 1 | M4 nut,1
+028,B,Base retaining blocks,B4  Nut 2,M4,Base42Nut,Block 4 · 2 | M4 nut,1
+029,C,Actuator and cable entry,Linear actuator,Body and rod,Review22 + ActuatorRod,Actuator body and rod,1
+030,C,Actuator and cable entry,Lower pivot screw,M4 × 35 est.,LowerPivotScrew,Lower actuator pivot | M4 screw,1
+031,C,Actuator and cable entry,Lower pivot nut,M4,LowerPivotNut,Lower actuator pivot | M4 nut,1
+032,C,Actuator and cable entry,Side housing,Part 8,SideHousing,Actuator-side housing | Part 8,1
+033,C,Actuator and cable entry,Housing cover,Part 9,SideCover,Housing cover | Part 9,1
+034,C,Actuator and cable entry,Gland locknut,Inside,GlandLock,Inside locknut,1
+035,C,Actuator and cable entry,Sealing washer,Outside,GlandWasher,Outer sealing washer,1
+036,C,Actuator and cable entry,Gland body,Generic,GlandBody,Cable gland | Ø16 mm port,1
+037,C,Actuator and cable entry,Cable seal,~8 mm bore,GlandInsert,Cable seal | illustrative Ø8 mm opening,1
+038,C,Actuator and cable entry,Compression cap,Outside,GlandCap,Compression cap,1
+039,D,Guide shafts and springs,Guide shaft 1,Ø8 × 250,Review25,25  Guide shaft 2 | M8 external thread,1
+040,D,Guide shafts and springs,Guide shaft 2,Ø8 × 250,Review24,24  Guide shaft 1 | M8 external thread,1
+041,D,Guide shafts and springs,Shaft nut 1,M8,NutTop2,27  M8 nut 2,1
+042,D,Guide shafts and springs,Shaft nut 2,M8,NutTop1,26  M8 nut 1,1
+043,D,Guide shafts and springs,Upper guide plate,Upper clevis,Review28,28  Upper guide plate,1
+044,D,Guide shafts and springs,Lower guide plate,Lower clevis,Review29,29  Lower guide plate,1
+045,D,Guide shafts and springs,Spring 1,10 mm fitted,GuideSpring,Compression spring L | 10 mm fitted,1
+046,D,Guide shafts and springs,Spring 2,10 mm fitted,ReturnSpring,Compression spring R | 10 mm fitted,1
+047,D,Guide shafts and springs,Spring screw 1,M4 × 30 est.,GuideScrew,M4 screw L | illustrative length,1
+048,D,Guide shafts and springs,Spring screw 2,M4 × 30 est.,SecondScrew,M4 screw R | illustrative length,1
+049,D,Guide shafts and springs,Spring nut 1,M4,GuideNut,M4 nut L,1
+050,D,Guide shafts and springs,Spring nut 2,M4,SecondNut,M4 nut R,1
+051,D,Guide shafts and springs,Rod adapter,Part 4,ActuatorAdapter,Actuator adapter | Part 4,1
+052,D,Guide shafts and springs,Tip screw,M4 × 35 est.,ActuatorScrew,M4 through-screw | actuator pivot,1
+053,D,Guide shafts and springs,Tip nut,M4,ActuatorNut,M4 nut | actuator pivot,1
+054,E,Collar bracket and hinge,Hinge bracket,Angle bracket,Review17,17  Hinge bracket,1
+055,E,Collar bracket and hinge,Complete hinge,Both leaves,Review15 + Review16,Hinge halves 15 and 16,1
+056,E,Collar bracket and hinge,Collar center screw,M4 × 12,CollarCenterScrew,Collar center | M4 screw,1
+057,E,Collar bracket and hinge,Collar center nut,M4,CollarCenterNut,Collar center | M4 nut,1
+058,E,Collar bracket and hinge,Fixed leaf screw 1,M4 × 12,HingeFixed1Screw,Fixed leaf 1 | M4 screw,1
+059,E,Collar bracket and hinge,Fixed leaf screw 2,M4 × 12,HingeFixed2Screw,Fixed leaf 2 | M4 screw,1
+060,E,Collar bracket and hinge,Fixed leaf screw 3,M4 × 12,HingeFixed3Screw,Fixed leaf 3 | M4 screw,1
+061,E,Collar bracket and hinge,Fixed leaf nut 1,M4,HingeFixed1Nut,Fixed leaf 1 | M4 nut,1
+062,E,Collar bracket and hinge,Fixed leaf nut 2,M4,HingeFixed2Nut,Fixed leaf 2 | M4 nut,1
+063,E,Collar bracket and hinge,Fixed leaf nut 3,M4,HingeFixed3Nut,Fixed leaf 3 | M4 nut,1
+064,F,Flat bar and spacer nuts,Flat bar,Hinge crosspiece,Review18,18  Hinge crosspiece,1
+065,F,Flat bar and spacer nuts,Bar screw 1,M4 × 12,Bar1Screw,Moving leaf 1 | M4 screw,1
+066,F,Flat bar and spacer nuts,Bar screw 2,M4 × 12,Bar2Screw,Moving leaf 2 | M4 screw,1
+067,F,Flat bar and spacer nuts,Bar screw 3,M4 × 12,Bar3Screw,Moving leaf 3 | M4 screw,1
+068,F,Flat bar and spacer nuts,Spacer nut 1,M4 · 3 mm,BarSpacer1,Spacer 1 | M4 nut in hinge gap,1
+069,F,Flat bar and spacer nuts,Spacer nut 2,M4 · 3 mm,BarSpacer2,Spacer 2 | M4 nut in hinge gap,1
+070,F,Flat bar and spacer nuts,Spacer nut 3,M4 · 3 mm,BarSpacer3,Spacer 3 | M4 nut in hinge gap,1
+071,F,Flat bar and spacer nuts,Retaining nut 1,M4,Bar1Nut,Moving leaf 1 | M4 nut,1
+072,F,Flat bar and spacer nuts,Retaining nut 2,M4,Bar2Nut,Moving leaf 2 | M4 nut,1
+073,F,Flat bar and spacer nuts,Retaining nut 3,M4,Bar3Nut,Moving leaf 3 | M4 nut,1
+074,G,Printed arms and lid mounts,Printed arm 1,Studio part 2,PrintedArm2,20  Printed arm 2,1
+075,G,Printed arms and lid mounts,Printed arm 2,Studio part 1,PrintedArm1,19  Printed arm 1,1
+076,G,Printed arms and lid mounts,Lid screw 1,M4 × 16,Lid1Screw,Lid mount 1 | M4 screw,1
+077,G,Printed arms and lid mounts,Lid screw 2,M4 × 16,Lid2Screw,Lid mount 2 | M4 screw,1
+078,G,Printed arms and lid mounts,Lid screw 3,M4 × 16,Lid3Screw,Lid mount 3 | M4 screw,1
+079,G,Printed arms and lid mounts,Lid screw 4,M4 × 16,Lid4Screw,Lid mount 4 | M4 screw,1
+080,G,Printed arms and lid mounts,Lid nut 1,M4,Lid1Nut,Lid mount 1 | M4 nut,1
+081,G,Printed arms and lid mounts,Lid nut 2,M4,Lid2Nut,Lid mount 2 | M4 nut,1
+082,G,Printed arms and lid mounts,Lid nut 3,M4,Lid3Nut,Lid mount 3 | M4 nut,1
+083,G,Printed arms and lid mounts,Lid nut 4,M4,Lid4Nut,Lid mount 4 | M4 nut,1
+084,H,Short wedges and arm screws,Short wedge 1,2° shown,ShortWedge,Short wedge L | Part 5,1
+085,H,Short wedges and arm screws,Short wedge 2,2° shown,OtherWedge,Short wedge R | Part 5,1
+086,H,Short wedges and arm screws,Wedge screw 1,M4 × 20,Wedge1Screw,Arm to bar 1 | M4 screw,1
+087,H,Short wedges and arm screws,Wedge screw 2,M4 × 20,Wedge2Screw,Arm to bar 2 | M4 screw,1
+088,H,Short wedges and arm screws,Wedge screw 3,M4 × 20,Wedge3Screw,Arm to bar 3 | M4 screw,1
+089,H,Short wedges and arm screws,Wedge screw 4,M4 × 20,Wedge4Screw,Arm to bar 4 | M4 screw,1
+090,H,Short wedges and arm screws,Wedge nut 1,M4,Wedge1Nut,Arm to bar 1 | M4 nut,1
+091,H,Short wedges and arm screws,Wedge nut 2,M4,Wedge2Nut,Arm to bar 2 | M4 nut,1
+092,H,Short wedges and arm screws,Wedge nut 3,M4,Wedge3Nut,Arm to bar 3 | M4 nut,1
+093,H,Short wedges and arm screws,Wedge nut 4,M4,Wedge4Nut,Arm to bar 4 | M4 nut,1
+094,I,Lever tube and mirrored links,Lever tube,81 mm span,Review21,21  Hollow lever tube | check Ø,1
+095,I,Lever tube and mirrored links,Arm insert 1,M3,ArmInsert,M3 insert L,1
+096,I,Lever tube and mirrored links,Arm insert 2,M3,ArmInsertR,M3 insert R,1
+097,I,Lever tube and mirrored links,Tube screw 1,M3,TubeScrew,M3 tube screw L,1
+098,I,Lever tube and mirrored links,Tube screw 2,M3,TubeScrewR,M3 tube screw R,1
+099,I,Lever tube and mirrored links,Linkage bracket,Part 14,MasterLink,31A  Link | Part 14,1
+100,I,Lever tube and mirrored links,Mirrored bracket,Mirror of 14,MirroredLink,31B  Mirror | Part 15,1
+101,I,Lever tube and mirrored links,Lower cross pin,Ø4 × 30,Review30,30  Cross pin | Ø4 mm,1

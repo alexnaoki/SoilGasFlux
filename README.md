@@ -10,6 +10,7 @@ Hub regarding all content (design, FCS, microcontroller codes, etc)
 2. [Parametric Chamber Design](#2-parametric-chamber-design)
    - [Mechanical assembly manual (draft)](ASSEMBLY.md)
 3. [Electronics Components](#3-electronics-components)
+   - [Four-node main PCB box](MAIN_BOX.md)
 4. [Code Sequence Protocol](#4-code-sequence-protocol)
 5. [Software Usage](#5-software-usage)
    - [5.1 Basic Usage](#51-basic-usage)
@@ -45,9 +46,13 @@ The [mechanical assembly manual](ASSEMBLY.md) shows how the chamber fits togethe
 
 Use the [numbered chamber model](cad/Chamber%20-%20Exploded.FCStd) for assembly manual updates. It contains 101 mechanical items, including 29 screws. Keep the three-digit item numbers consistent across revisions. This copy is independent of the parametric Onshape design.
 
-Open the model in FreeCAD and run [Chamber_explode.FCMacro](cad/Chamber_explode.FCMacro) from the same folder. Choose a sheet from A to I to see its part numbers, or select **Overview** for the whole chamber. **Assembled** and **Exploded** change the view. The saved geometry stays in the exploded position.
+Open the model in FreeCAD and run [Chamber_explode.FCMacro](cad/Chamber_explode.FCMacro) from the same folder. Choose a sheet from A to J to see its part numbers, or select **Overview** for the whole chamber. **Assembled** and **Exploded** change the view. The saved geometry stays in the exploded position.
+
+[Sheet J · Sensor box and PCBs](SENSOR_BOX.md) expands item 006 into eleven references. The [standalone FreeCAD model](cad/Sensor%20box%20-%20006.FCStd) includes the two boards, three sensor seals, cover O-ring and M12 panel connector. [Sheet J2](output/pdf/sensor-box.pdf#page=2) shows the seals with the boards removed.
 
 ## 3. Electronics Components
+
+The [four-node main PCB box](MAIN_BOX.md) groups four chamber controllers in one enclosure with a separate 12 V supply. Use the [FreeCAD model](cad/Main%20PCB%20box%20-%20Assembly%203.FCStd) to inspect the layout and [sheets M and M2](output/pdf/main-pcb-box.pdf) to assemble and check each node.
 
 The following table lists the electronic components used in the soil gas flux measurement system:
 
