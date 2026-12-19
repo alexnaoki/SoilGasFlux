@@ -38,6 +38,12 @@ The chamber design is fully parametric, allowing for optimization based on:
 
 <img src="https://github.com/alexnaoki/SoilGasFlux/blob/main/media/chamber_open.png" width=50% height=50%>
 
+### FreeCAD assembly for the manual
+
+Use the [numbered chamber model](cad/Chamber%20-%20Exploded.FCStd) for assembly manual updates. It contains 101 mechanical items, including 29 screws. Keep the three-digit item numbers consistent across revisions. This copy is independent of the parametric Onshape design.
+
+Open the model in FreeCAD and run [Chamber_explode.FCMacro](cad/Chamber_explode.FCMacro) from the same folder. Choose a sheet from A to I to see its part numbers, or select **Overview** for the whole chamber. **Assembled** and **Exploded** change the view. The saved geometry stays in the exploded position.
+
 ## 3. Electronics Components
 
 The following table lists the electronic components used in the soil gas flux measurement system:

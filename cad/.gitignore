@@ -1,0 +1,5 @@
+# Local FreeCAD backups and lock files
+*.FCBak
+*.FCStd[0-9]*
+*.FCStd~
+*.FCStd.lock
