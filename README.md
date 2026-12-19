@@ -8,6 +8,7 @@ Hub regarding all content (design, FCS, microcontroller codes, etc)
 
 1. [Overview](#1-overview)
 2. [Parametric Chamber Design](#2-parametric-chamber-design)
+   - [Mechanical assembly manual (draft)](ASSEMBLY.md)
 3. [Electronics Components](#3-electronics-components)
 4. [Code Sequence Protocol](#4-code-sequence-protocol)
 5. [Software Usage](#5-software-usage)
@@ -39,6 +40,8 @@ The chamber design is fully parametric, allowing for optimization based on:
 <img src="https://github.com/alexnaoki/SoilGasFlux/blob/main/media/chamber_open.png" width=50% height=50%>
 
 ### FreeCAD assembly for the manual
+
+The [mechanical assembly manual](ASSEMBLY.md) shows how the chamber fits together and which FreeCAD sheets to use at each stage.
 
 Use the [numbered chamber model](cad/Chamber%20-%20Exploded.FCStd) for assembly manual updates. It contains 101 mechanical items, including 29 screws. Keep the three-digit item numbers consistent across revisions. This copy is independent of the parametric Onshape design.
 
