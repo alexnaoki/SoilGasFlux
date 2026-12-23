@@ -46,7 +46,7 @@ Apply the continuous strip of neoprene foam around the underside of the lid. Ali
 
 ### Sensor box and PCBs
 
-Follow [sheet J and the standalone sensor-box instructions](SENSOR_BOX.md) to check the panel cutout, fit the eight-socket M12 receptacle and position the two boards. Before installing the boards, seat **006I** and **006J** around the two `sensor_v4` ports and **006K** around the K30 opening, as shown on [sheet J2](output/pdf/sensor-box.pdf#page=2). Fit perimeter O-ring **006C** in the matching grooves before closing the box.
+Follow [sheet J and the standalone sensor-box instructions](SENSOR_BOX.md) to check the panel cutout, fit the eight-socket M12 receptacle and position the two boards. Before installing the boards, seat **006I** and **006J** around the two ports facing the sensor PCB and **006K** around the K30 opening, as shown on [sheet J2](output/pdf/sensor-box.pdf#page=2). Fit perimeter O-ring **006C** in the matching grooves before closing the box. Mark the two identical 4-pin plugs for [`J4` and `J6`](SENSOR_BOX.md#wiring) so they cannot be swapped.
 
 [![Sensor box with both boards and the seated cover O-ring](media/sensor-box-inside.png)](SENSOR_BOX.md)
 
@@ -62,4 +62,4 @@ Check that the links clear the arms and the guide plates move freely. With the l
 
 *Sheets K, K2, L, M and M2 · Four-node option*
 
-Follow the [main PCB box procedure](MAIN_BOX.md) to mount the boards and power controls. For each chamber, connect the [M12 cable](output/pdf/m12-cable-preparation.pdf) from **006G** to the matching female socket and route the [actuator cable](output/pdf/actuator-cable-preparation.pdf) from **032** through the paired gland. The **12 V supply from a separate box** has its own entry. Check one node at a time before closing the enclosure.
+Follow the [main PCB box procedure](MAIN_BOX.md) to mount the boards and power controls, and its [board connections](MAIN_BOX.md#board-connections) to wire each node. For each chamber, connect the [M12 cable](output/pdf/m12-cable-preparation.pdf) from **006G** to the matching female socket and route the [actuator cable](output/pdf/actuator-cable-preparation.pdf) from **032** through the paired gland. The **12 V supply from a separate box** has its own entry. Check one node at a time before closing the enclosure.

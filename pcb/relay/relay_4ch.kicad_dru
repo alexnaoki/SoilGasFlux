@@ -1,0 +1,6 @@
+(version 1)
+
+# Keep the relay contact copper well away from the 5 V side
+(rule "Contacts to low voltage side"
+	(condition "A.hasNetclass('Contacts') && !B.hasNetclass('Contacts')")
+	(constraint clearance (min 2.5mm)))

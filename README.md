@@ -10,6 +10,7 @@ Hub regarding all content (design, FCS, microcontroller codes, etc)
 2. [Parametric Chamber Design](#2-parametric-chamber-design)
    - [Mechanical assembly manual (draft)](ASSEMBLY.md)
 3. [Electronics Components](#3-electronics-components)
+   - [PCB files and wiring](pcb/README.md)
    - [Four-node main PCB box](MAIN_BOX.md)
 4. [Code Sequence Protocol](#4-code-sequence-protocol)
 5. [Software Usage](#5-software-usage)
@@ -53,6 +54,14 @@ Open the model in FreeCAD and run [Chamber_explode.FCMacro](cad/Chamber_explode.
 ## 3. Electronics Components
 
 The [four-node main PCB box](MAIN_BOX.md) groups four chamber controllers in one enclosure with a separate 12 V supply. Use the [FreeCAD model](cad/Main%20PCB%20box%20-%20Assembly%203.FCStd) to inspect the layout and [sheets M and M2](output/pdf/main-pcb-box.pdf) to assemble and check each node.
+
+The [KiCad projects](pcb/README.md) hold the current circuit boards, each with its connector diagram:
+
+| Board | Location | Job |
+| --- | --- | --- |
+| [Main PCB](pcb/main/README.md) | Main PCB box | Controls one chamber, reads the sensors and saves the data |
+| [Sensor PCB](pcb/sensor/README.md) | Sensor box under the lid | Measures pressure, temperature and humidity. Connects the K30 and the fan |
+| [Relay board](pcb/relay/README.md) | Main PCB box | Bought module, Whadda WPM400. Switches the K30 and the fan |
 
 The following table lists the electronic components used in the soil gas flux measurement system:
 

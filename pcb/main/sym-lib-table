@@ -1,0 +1,6 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "CD74HC4050M96") (type "KiCad") (uri "${KIPRJMOD}/../libraries/symbols/CD74HC4050M96.kicad_sym") (options "") (descr ""))
+	(lib (name "MCU_Module_pico") (type "KiCad") (uri "${KIPRJMOD}/../libraries/symbols/MCU_Module_pico.kicad_sym") (options "") (descr ""))
+	(lib (name "sdcard") (type "KiCad") (uri "${KIPRJMOD}/../libraries/symbols/sdcard.kicad_sym") (options "") (descr ""))
+)

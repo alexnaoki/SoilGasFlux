@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Relay_SideBySide")(type "KiCad")(uri "${KIPRJMOD}/../libraries/footprints/Relay_SideBySide.pretty")(options "")(descr "SRD relay and 5.08 mm terminal for boards with channels side by side"))
+)

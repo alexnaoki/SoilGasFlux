@@ -1,7 +1,7 @@
 # Main PCB box with an external 12 V supply
 
 **Sheets M and M2 · Four-node option**  
-[Printable sheets](output/pdf/main-pcb-box.pdf) · [FreeCAD model](cad/Main%20PCB%20box%20-%20Assembly%203.FCStd) · [Onshape Assembly 3](https://cad.onshape.com/documents/e059a991f8eaee8aac09f415/w/9da459827afc72feef6a8ff5/e/360082e184690af02e2195e7?renderMode=0&uiState=6b26f275ff99275b1f304584) · [Parts](PARTS.md#four-node-main-pcb-box) · [Chamber assembly](ASSEMBLY.md#6-connect-the-main-pcb-box)
+[Printable sheets](output/pdf/main-pcb-box.pdf) · [FreeCAD model](cad/Main%20PCB%20box%20-%20Assembly%203.FCStd) · [Onshape Assembly 3](https://cad.onshape.com/documents/e059a991f8eaee8aac09f415/w/9da459827afc72feef6a8ff5/e/360082e184690af02e2195e7?renderMode=0&uiState=6b26f275ff99275b1f304584) · [Parts](PARTS.md#four-node-main-pcb-box) · [PCB files and wiring](pcb/README.md) · [Chamber assembly](ASSEMBLY.md#6-connect-the-main-pcb-box)
 
 This enclosure holds about **four nodes**. Each node controls one chamber and has its own main PCB, relay module, OLED display, step-down converter and switch. Each chamber has two connections at the wall of the box. The sensor cable plugs into a **female 8-pin M12 receptacle**. The actuator cable passes through a **cable gland**. A separate opening takes the **12 V DC feed from another box**.
 
@@ -41,23 +41,55 @@ Repeat for each chamber. Four nodes use **four receptacles and four actuator gla
 | ![Slotted carrier on two rail tabs and two outer supports](media/main-box-carrier.png) | ![Green main PCB toward the center, relay board and OLED toward the end wall](media/main-box-node.png) | ![Two converters on a common tray with a two-switch bracket at left](media/main-box-power.png) |
 
 1. Fit two tabs to the rail at the inner edge of each carrier. Support the two outer corners from the backplate. Align all four fixing holes and check that the carrier sits flat before tightening.
-2. Mount the main PCB on spacers toward the center of the box. Keep the soldered leads clear of the carrier. Mount the relay board at the outer edge with the OLED beside it, facing up. Check access to the display, headers and screw terminals.
+2. Mount the main PCB on spacers toward the center of the box, with its two green power terminals facing the converters. Keep the soldered leads clear of the carrier. Mount the relay board at the outer edge with its screw terminals facing the end wall. Fit the OLED beside it, facing up. Check access to the display, headers and screw terminals.
 3. Fit one twin converter tray and one two-switch bracket to each half of the middle row. Align the four holes in each converter with its locating posts. Check that each display and adjuster remains accessible. Label the switches **ON** and **OFF**. Tighten the rail fixings.
+
+| Board | Size | Mounting holes, center to center |
+| --- | --- | --- |
+| [Main PCB](pcb/main/README.md#parts) | 90 × 60 mm | 84 × 54 mm, M3 |
+| [Whadda WPM400 relay board](pcb/relay/README.md) | 75 × 55 mm, 19 mm tall | 68.4 × 40 mm, measured from a photo |
+
+**Check the relay holes before tightening.** The carrier in the CAD has its relay holes 70 mm apart, about 0.8 mm wider at each side than the relay board drawing. Offer up the actual module first.
 
 ## 4. Route one chamber at a time
 
-1. **Sensor.** Test the male-to-male cable on [sheets K and K2](output/pdf/m12-cable-preparation.pdf). Match the keys and connect one plug to [socket 006G on the chamber lid](SENSOR_BOX.md) and the other to the same node's panel socket. Route its internal leads to that node's sensor connection. Use the connector markings and board wiring diagram to identify the leads.
-2. **Actuator.** Feed the three-wire cable from housing **032** through the matching gland before fitting ferrules. Clamp the intact jacket. Follow [sheet L](output/pdf/actuator-cable-preparation.pdf) to mark and test **A** and **B** and insulate the spare at both ends. Land A and B on the assigned actuator terminals for that node.
-3. **Internal leads.** Connect the OLED and relay harnesses to the same main PCB. Leave enough slack to unplug them without pulling on the headers. Secure the bundles clear of the switch levers, lid seal and mounting screws.
-4. **Supply.** With the source still disconnected, bring the 12 V cable through its own entry to the distribution terminals. Trace each switched branch to its converter input. Leave the converter outputs disconnected from the boards for the voltage checks.
+1. **Sensor.** Test the male-to-male cable on [sheets K and K2](output/pdf/m12-cable-preparation.pdf). Match the keys and connect one plug to [socket 006G on the chamber lid](SENSOR_BOX.md) and the other to the same node's panel socket. Route its internal leads to `P1`, `P2` and the relay board, as listed under [Board connections](#board-connections). Identify each lead by continuity, not by color.
+2. **Actuator.** Feed the three-wire cable from housing **032** through the matching gland before fitting ferrules. Clamp the intact jacket. Follow [sheet L](output/pdf/actuator-cable-preparation.pdf) to mark and test **A** and **B** and insulate the spare at both ends. Join A and B to the pair that goes to `Motor_1` on that node's main PCB. Swapping A and B reverses the movement.
+3. **Internal leads.** Connect the OLED harness to `RelayInput1` and the relay harness to `J6` on the same main PCB. The name `RelayInput1` is misleading: it is the display connector. Leave enough slack to unplug them without pulling on the headers. Secure the bundles clear of the switch levers, lid seal and mounting screws.
+4. **Supply.** With the source still disconnected, bring the 12 V cable through its own entry to the distribution terminals. Trace each switched branch to its converter input. Run two pairs from each converter output, one for `J2` and one for `Motor_Input1`. Leave them disconnected from the boards for the voltage checks.
 
 Sheets K and L call the far end the “PCB and battery box”. In this option both chamber cables terminate at the **main PCB box**. Only the supply cable runs to the separate power box.
+
+### Board connections
+
+![Main PCB seen from the connector side with every connector and pin labelled](pcb/main/images/main_connectors.png)
+
+The diagram numbers the pins of each connector. Repeat these connections for every node.
+
+| Main PCB | Connects to | Pin 1 | Pin 2 | Pin 3 | Pin 4 |
+| --- | --- | --- | --- | --- | --- |
+| `J2` | Converter output, electronics | GND | +5 V | | |
+| `Motor_Input1` | Converter output, motor driver | GND | +5 V | | |
+| `J1` | Jumper | VBUS | +5 V | | |
+| `P1` | Sensor socket | 5 V | Limit switch, not used | SDA | SCL |
+| `P2` | Sensor socket | 3.3 V | Empty | Empty | GND |
+| `J6` | Relay board | VCC | GND | IN1, K30 | IN2, fan |
+| `RelayInput1` | OLED display | 5 V | GND | SDA | SCL |
+| `Motor_1` | Actuator | Motor A+ | Motor A− | | |
+
+- **Power terminals.** `J2` and `Motor_Input1` are mirrored. Seen as in the diagram, GND is on the right of `J2` and on the left of `Motor_Input1`. Check both before connecting.
+- **Jumper `J1`.** Fit it for field use. Without it the sensors, display, relay board and actuator have no power. **Remove it before connecting USB**, then put it back.
+- **Relay board.** Fit the jumper between COM and GND beside the control pins. Relay 1 switches the K30 and relay 2 switches the fan. On each, 5 V enters at **NO** and the lead to the sensor socket leaves from **COM**. **NC** stays empty.
+- **Lead colors.** They differ between units. Go by pin position and check the [cable tables](pcb/main/README.md#cables) for the colors seen in the photographed box.
+
+The [sensor and relay board guide](pcb/sensor/README.md#sensor-cable-8-wires) lists all eight sensor leads from end to end. The M12 pin number of each signal is not recorded there. Trace each lead from the sensor PCB to the box socket and write the pin numbers down before connecting power.
 
 ## 5. Check before closing
 
 - [ ] With power disconnected, trace each pair of chamber cables and each switch to the matching node ID. Confirm the supply polarity and check for loose strands or exposed spare wires.
-- [ ] Confirm the required input voltage for the installed main PCB revision. **12 V is the incoming supply.** The converter output setting and PCB terminal assignments must come from the board documentation. Leave the boards disconnected if either is unknown.
-- [ ] With the boards still disconnected, power one branch at a time and measure voltage and polarity at the converter output. An [adjustable DFR0379](https://www.dfrobot.com/product-1552.html) can display either input or output. Verify the output at the terminals.
+- [ ] Set each converter for the **+5 V** marked at `J2` and `Motor_Input1`. **12 V is the incoming supply** and must not reach either terminal. The exact setting used in the photographed box is unconfirmed.
+- [ ] Check that the `J1` jumper and the COM–GND jumper on the relay board are fitted. Disconnect USB.
+- [ ] With the boards still disconnected, power one branch at a time and measure voltage and polarity at the converter output. An [adjustable DFR0379](https://www.dfrobot.com/product-1552.html) can display either input or output. Verify the output at the ends of both pairs, before they reach `J2` and `Motor_Input1`.
 - [ ] Disconnect the source again before connecting the verified outputs. Test one node at a time. Check the OLED, confirm that readings come from the labelled chamber and verify that only its actuator responds. Keep hands clear of the linkage.
 - [ ] Switch off and disconnect the supply before dressing the cables. Check the gland seals, cable grip and lid clearance. Close the lid evenly without trapping wires.
 
@@ -65,4 +97,4 @@ Sheets K and L call the far end the “PCB and battery box”. In this option bo
 
 **M · Four-node layout** opens in the assembled position. Select **Top** to compare it with the photo. Hide **04 · Cable paths** to see the boards. To inspect the source, hide **M**, show **R · Assembly 3** and fit the view. R retains all 19 original solids in their exported positions, including the loose washer.
 
-Assembly 3 supplies two carriers, two converters and a partial set of supports. M repeats and repositions those parts using the photo. The boards come from `main 1`, `RelayPCB` and `OLEDDisplayPCB` in the same Onshape document. The panel sockets use the [006G and 006H](SENSOR_BOX.md) model as an example. Check the enclosure, entry locations, fasteners, spacer heights and cable routes on the actual build. Cable colors and endpoints in the model are illustrative.
+Assembly 3 supplies two carriers, two converters and a partial set of supports. M repeats and repositions those parts using the photo. The main and relay boards are exported from the [KiCad projects](pcb/README.md), without the RJ45 socket and buttons that are left off the main PCB. The OLED comes from `OLEDDisplayPCB` in the same Onshape document. R keeps the earlier Onshape boards for reference. The panel sockets use the [006G and 006H](SENSOR_BOX.md) model as an example. Check the enclosure, entry locations, fasteners, spacer heights and cable routes on the actual build. Cables in the model end at the connectors listed under [Board connections](#board-connections), except the OLED and relay harnesses, which are not modeled. Their routes and colors are illustrative.

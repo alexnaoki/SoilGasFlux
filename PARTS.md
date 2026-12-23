@@ -47,7 +47,7 @@ Fit one spacer nut between the moving hinge leaf and the flat bar on each of the
 
 | Sensor seal | Quantity per box | Specification |
 | --- | ---: | --- |
-| 006I and 006J | 2 | One round O-ring per `sensor_v4` port. Free sizes unconfirmed. |
+| 006I and 006J | 2 | One round O-ring per port facing the sensor PCB **006D**. Free sizes unconfirmed. |
 | 006K | 1 | Ø1 mm round cord following the K30 opening in the lower cover. |
 
 See the [seated views on J2](output/pdf/sensor-box.pdf#page=2). The three sensor seals are separate from **006C** and the receptacle gasket.
@@ -98,7 +98,7 @@ Quantities cover one fully populated [main PCB box with a separate 12 V supply](
 
 | Assembly | Per node | Four-node box |
 | --- | --- | --- |
-| Electronics | 1 main PCB, 1 relay module, 1 OLED, 1 step-down converter and 1 switch | 4 of each, with matching harnesses |
+| Electronics | 1 [main PCB](pcb/main/README.md), 1 [relay module](pcb/relay/README.md), 1 OLED, 1 step-down converter and 1 switch | 4 of each, with matching harnesses |
 | Carrier | 1 plate, 2 rail tabs and 2 outer supports | 4 plates, 8 tabs and 8 supports, plus board spacers and fixings |
 | Sensor entry | 1 female 8-pin M12 panel receptacle with gasket and nut | 4 box receptacles in addition to the four chamber sockets **006G** |
 | Actuator entry | 1 cable gland with seal and locknut | 4 box glands sized to the [actuator cable](#cables-terminals-and-ferrules) |
@@ -118,6 +118,25 @@ The [FreeCAD layout](cad/Main%20PCB%20box%20-%20Assembly%203.FCStd) uses **140 �
 
 **Check the CO₂ sensor before ordering.** The [README](README.md) names the [K30 FR](https://senseair.com/product/k30-fr/) (030-8-0010), but its supplier link points to the standard [K30](https://senseair.com/product/k30/) (030-8-0006) listed above.
 
+### Parts on the printed circuit boards
+
+One set per chamber, taken from the [KiCad projects](pcb/README.md). The K30, Pico W and connectors have their own rows elsewhere on this page. Resistors and capacitors are listed in the KiCad files.
+
+| Board | Reference | Part | Job |
+| --- | --- | --- | --- |
+| [Main](pcb/main/README.md) | `U1` | Toshiba TB6612FNG | Motor driver |
+| Main | `U2` | Texas Instruments CD74HC4050M96 | Level shifter for the SD card |
+| Main | `U3` | TF-001B | microSD card slot |
+| Main | `U4`, `Y1` | DS1307ZN+ with a 32.768 kHz crystal | Real-time clock |
+| Main | `BT1` | MY-1220-03 holder with a CR1220 cell | Clock battery |
+| Main | `U5` | LP2985-3.3 | 3.3 V regulator for the SD card |
+| [Sensor](pcb/sensor/README.md) | `BMP280` | Bosch BMP280 | Pressure sensor |
+| Sensor | `Si7021` | Silicon Labs Si7021-A20 | Humidity and temperature sensor |
+| Sensor | `U2` | AP2112K-3.3 | 3.3 V regulator |
+| Sensor | `Q1`, `Q2` | BSS138 | Level shifters for SCL and SDA |
+
+The RJ45 sockets, buttons `B1`–`B3` and limit switch connector `J3` are in the design but not used.
+
 ## Actuator, fan and power controls
 
 | Part | Description | Supplier |
@@ -125,8 +144,10 @@ The [FreeCAD layout](cad/Main%20PCB%20box%20-%20Assembly%203.FCStd) uses **140 �
 | DFRobot FIT0805 | 6 V linear actuator, 50 mm stroke | [DigiKey](https://www.digikey.ch/en/products/detail/dfrobot/FIT0805/14824999) |
 | Mechatronics G4020M05B-RSR-EM | 5 V axial fan, 40 × 40 × 20 mm | [DigiKey](https://www.digikey.ch/en/products/detail/mechatronics-fan-group/G4020M05B-RSR-EM/5424930) |
 | DFRobot DFR0379 | LM2596 DC–DC step-down converter | [DigiKey](https://www.digikey.ch/en/products/detail/dfrobot/DFR0379/7087190) |
-| Whadda WPM400 | Relay module | [Conrad](https://www.conrad.ch/fr/p/whadda-wpm400-module-relais-1-pc-s-2330789.html) |
+| Whadda WPM400 | Relay module with four 5 V relays, 75 × 55 × 19 mm. Relays 1 and 2 are used. | [Conrad](https://www.conrad.ch/fr/p/whadda-wpm400-module-relais-1-pc-s-2330789.html) |
 | Goobay miniature toggle switch | Panel switch | [Galaxus](https://www.galaxus.ch/en/s4/product/goobay-kippschalter-miniatur-buttons-switches-20867424) |
+
+**Check the actuator voltage before ordering.** The FIT0805 is a 6 V part and the main PCB feeds the motor driver from **+5 V**. The model and voltage of the actuator in the field are [still to be confirmed](pcb/main/README.md#still-to-confirm).
 
 ## JST EH connectors
 
@@ -137,6 +158,14 @@ Match each cable housing to the board header in the same row. All three pairs ha
 | 2 | [EHR-2](https://www.digikey.ch/en/products/detail/jst-sales-america-inc/EHR-2/527224) | [B2B-EH-A](https://www.digikey.ch/en/products/detail/jst-sales-america-inc/B2B-EH-A/926520) |
 | 4 | [EHR-4](https://www.digikey.ch/en/products/detail/jst-sales-america-inc/EHR-4/527226) | [B4B-EH-A](https://www.digikey.ch/en/products/detail/jst-sales-america-inc/B4B-EH-A/758748) |
 | 5 | [EHR-5](https://www.digikey.ch/en/products/detail/jst-sales-america-inc/EHR-5/527227) | [B5B-EH-A](https://www.digikey.ch/en/products/detail/jst-sales-america-inc/B5B-EH-A/926522) |
+
+| Positions | Main PCB | Sensor PCB | Housings per chamber |
+| ---: | --- | --- | ---: |
+| 2 | `Motor_1` (`Motor_2` unused) | `J1` (`J3` unused) | 2 |
+| 4 | `P1`, `P2`, `J6`, `RelayInput1` | `J4`, `J6` | 6 |
+| 5 | | `J5` | 1 |
+
+The housing count covers the connectors in use at the board end of each cable.
 
 Use one [JST SEH-001T-P0.6 crimp contact](https://www.digikey.ch/en/products/detail/jst-sales-america-inc/SEH-001T-P0-6/527267) per populated housing position.
 The [original supplier link](https://www.digikey.ch/en/products/detail/te-connectivity-amp-connectors/440134-1/4569872) references TE Connectivity 440134-1. Compatibility with the JST EH housings is unconfirmed.
